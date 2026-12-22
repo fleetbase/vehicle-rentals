@@ -1,20 +1,38 @@
-> v0.1.0 ~ "First release"
+> v0.2.0 ~ "Vehicle Rentals in the window UI"
+
+# v0.2.0 — Vehicle Rentals in the window UI
 
 ---
-## Highlights
+## New
 
-The first release of Vehicle Rentals: rent out the vehicles you already manage in Fleet-Ops.
+### Windows and the dock
+- **Rentals' pages are in the canvas dock flyout**, grouped as Operations, Resources, Analytics and Settings. The classic sidebar is shown only outside the canvas.
+- **The availability calendar is a window**: its period, view and **+ New rental** sit in the window bar. A chosen period or a block opens a sheet over the calendar with the vehicle in its header and the rent and block choices below.
+- **Today and Reports** are windows too: Today's date, refresh and + New rental sit in the window bar, and each page scrolls inside its window.
+- A rental's sheet names the rental in the crumb and the window instead of "Details".
+- The Rentals and Renters status tabs sit beside the title, so + New rental is no longer pushed off a narrow window.
 
-- **Today and the availability calendar.** The day's pick-ups, returns and overdue vehicles; every rentable vehicle by day, with drag to create, move and extend, and double bookings refused.
-- **Rate plans and the rental fleet.** Hourly, daily, weekly and monthly prices with a distance allowance, excess rate and deposit. Add any Fleet-Ops vehicle to the rental fleet.
-- **Rentals from quote to close.** Quote, confirm, check out, check in, extend, cancel and no-show, with rental numbers and an agreement PDF.
-- **Check-out and check-in.** Odometer, fuel, checklist, photos, damage and signatures.
-- **Charges, deposits and invoices.** Extras, late return, fuel, excess distance, damage, fines and tolls. Closing raises the invoice in Ledger, or a statement of charges without it.
-- **Renter records.** Licence and identity details with an expiry check, logged document access, and a retention period after which they are purged.
-- **Reminders and emails.** Staff notices for pick-ups, returns, overdue vehicles, deposits to refund and expiring licences; booking confirmations and return reminders to the customer.
-- **Analytics.** A dashboard, five reports with CSV export, and custom reports.
-- **In Fleet-Ops.** A Rentals tab on vehicles, a Rentals button on customers and contacts, and dashboard widgets.
+### Settings
+- **Rentals settings** is a settings page in its own window: sections of rows with tooltips and short help, units beside the numbers, and a **Kilometres · Miles** choice. The settings bar saves and discards; the Save button remains in the classic layout.
 
+### Look and feel
+- Rentals uses the console's `--fb` design tokens in pages, sheets, the calendar and widgets, in light and dark.
+- Every text field has a placeholder, and fields named by the server show their label.
+
+---
+## Fixed
+
+- **Amounts in currencies without decimals** (JPY, MNT, …) are no longer divided by a hundred, on screen and in report spreadsheets.
+- Table cells stay on one line: a vehicle's plate, a charge's type and quantity and a price line's quantity follow after a dot and truncate.
+
+---
 ## Upgrading
 
-New install. Run `php artisan migrate` and `php artisan fleetbase:create-permissions`, and make sure the scheduler runs (`rentals:remind`, `rentals:purge-documents`).
+- Requires **Fleetbase console v0.10.0** or later: `@fleetbase/ember-core` and `@fleetbase/ember-ui` **^0.5.0**, **fleetbase/core-api ^2.1.0**, and **fleetbase/fleetops-api ^0.7.4 or ^0.8.0** (Fleet-Ops v0.8.0 is the matching release).
+- No migrations and no configuration changes.
+
+---
+## Need help?
+- [GitHub Discussions](https://github.com/fleetbase/fleetbase/discussions)
+- [Discord](https://discord.gg/HnTqQ6zAVn)
+---
