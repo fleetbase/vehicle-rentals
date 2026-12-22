@@ -1415,10 +1415,23 @@ body[data-theme='dark'] .rentals-calendar .ec {
 
 .rentals-charge-title {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 0.375rem;
+    min-width: 0;
     font-weight: 500;
+}
+
+/* A table cell is one line: a second detail follows the first after a dot and truncates. */
+.rentals-cell-line {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rentals-charge-title .rentals-muted {
+    font-weight: 400;
 }
 
 .rentals-charge-actions {
