@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+// Collision registers Pest's printer when the autoloader first loads, and only if this is set; Pest's
+// own bin sets it, but this file loads the autoloader first, so without it the run prints nothing.
+$_SERVER['COLLISION_PRINTER'] ??= 'DefaultPrinter';
+
 $autoloadCandidates = [
     getcwd() . '/server_vendor/autoload.php',
     getcwd() . '/vendor/autoload.php',
