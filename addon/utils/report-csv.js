@@ -1,3 +1,11 @@
+import getCurrency from '@fleetbase/ember-ui/utils/get-currency';
+
+/** Minor units as a plain amount: whole units for a currency without decimals (JPY), cents for the rest. */
+function majorUnits(value, currency) {
+    const data = currency ? getCurrency(String(currency).toUpperCase()) : null;
+    return data && !data.decimalSeparator ? String(Math.round(Number(value))) : (Number(value) / 100).toFixed(2);
+}
+
 /**
  * A report table as CSV, with the same columns and values as on screen: money in major units
  * with its currency, dates as ISO times, yes/no for flags. The first row is the column names.
@@ -20,7 +28,7 @@ export function plainValue(value, column, row) {
     }
     switch (column.type) {
         case 'money':
-            return `${(Number(value) / 100).toFixed(2)}${row?.currency ? ' ' + row.currency : ''}`;
+            return `${majorUnits(value, row?.currency)}${row?.currency ? ' ' + row.currency : ''}`;
         case 'boolean':
             return value ? 'Yes' : 'No';
         default:

@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import formatCurrency from '@fleetbase/ember-ui/utils/format-currency';
 
 const OPTIONS = { namespace: 'rentals/int/v1', normalizeToEmberData: true, normalizeModelType: 'rental' };
 
@@ -103,11 +104,8 @@ export default class RentalBillingComponent extends Component {
         });
     }
 
+    /** Minor units as money, as format-currency writes it (whole units for a currency without decimals). */
     money(amount) {
-        try {
-            return new Intl.NumberFormat(this.intl.primaryLocale ?? 'en-us', { style: 'currency', currency: this.rental.currency ?? 'USD' }).format((Number(amount) || 0) / 100);
-        } catch {
-            return String((Number(amount) || 0) / 100);
-        }
+        return formatCurrency(Number(amount) || 0, this.rental.currency ?? 'USD');
     }
 }

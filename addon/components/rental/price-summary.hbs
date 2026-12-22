@@ -10,10 +10,9 @@
                 {{#each @lines as |line|}}
                     <tr data-test-price-line>
                         <td>
-                            <div>{{line.description}}</div>
-                            {{#if line.quantity}}
-                                <div class="rentals-muted">{{line.quantity}} × {{format-currency line.unit_price @currency}}</div>
-                            {{/if}}
+                            <span class="rentals-cell-line">
+                                {{line.description}}{{#if line.quantity}}<span class="rentals-muted"> · {{line.quantity}} × {{format-currency line.unit_price @currency}}</span>{{/if}}
+                            </span>
                         </td>
                         <td class="rentals-price-amount">{{format-currency line.amount @currency}}</td>
                     </tr>

@@ -25,7 +25,7 @@
     </ContentPanel>
 
     <ContentPanel @title={{t "rentals.rate-plans.sections.rates"}} @open={{true}} @wrapperClass="bordered-top">
-        <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">{{t "rentals.rate-plans.help.rates"}}</p>
+        <p class="text-xs rentals-muted mb-3">{{t "rentals.rate-plans.help.rates"}}</p>
         <div class="space-y-3 text-xs">
             {{#each this.units key="key" as |unit|}}
                 <div class="grid grid-cols-3 items-center gap-2" data-test-rate={{unit.key}}>
@@ -34,13 +34,13 @@
                         {{#if (get this.offered unit.key)}}
                             <MoneyInput class="w-full" @value={{get this.startingAmounts unit.key}} @currency={{@resource.currency}} @onChange={{fn this.setAmount unit.key}} />
                         {{else}}
-                            <span class="text-gray-400">{{t "rentals.rate-plans.not-offered"}}</span>
+                            <span class="rentals-muted">{{t "rentals.rate-plans.not-offered"}}</span>
                         {{/if}}
                     </div>
                 </div>
             {{/each}}
             {{#if this.noPrice}}
-                <p class="text-red-500" data-test-no-price>{{t "rentals.rate-plans.help.no-price"}}</p>
+                <p class="rentals-help-error" data-test-no-price>{{t "rentals.rate-plans.help.no-price"}}</p>
             {{/if}}
         </div>
     </ContentPanel>
@@ -51,7 +51,7 @@
                 <MoneyInput class="w-full" @value={{this.startingAmounts.deposit_amount}} @currency={{@resource.currency}} @onChange={{fn this.setAmount "deposit_amount"}} />
             </InputGroup>
             <InputGroup @name={{t "rentals.rate-plans.fields.tax_rate"}}>
-                <input type="number" min="0" max="100" step="0.01" value={{@resource.tax_rate}} class="w-full form-input" {{on "change" (fn this.setNumber "tax_rate")}} data-test-field="tax_rate" />
+                <input type="number" min="0" max="100" step="0.01" value={{@resource.tax_rate}} placeholder="0" class="w-full form-input" {{on "change" (fn this.setNumber "tax_rate")}} data-test-field="tax_rate" />
                 <p class="rentals-help">{{t "rentals.rate-plans.help.tax_rate"}}</p>
             </InputGroup>
             <InputGroup @name={{t "rentals.rate-plans.fields.included_distance_per_day"}}>
