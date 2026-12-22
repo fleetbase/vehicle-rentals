@@ -58,7 +58,8 @@ test('a renter profile masks its identity number and knows when its licence has 
         ->and((new RentalRenterProfile(['licence_expires_at' => now()->toDateString()]))->isLicenceExpired())->toBeFalse()
         ->and((new RentalRenterProfile())->isLicenceExpired())->toBeFalse()
         ->and($profile->isVerified())->toBeFalse()
-        ->and($profile->getHidden())->toBe(['id_number']);
+        // core-api hides its own _key on every model, so only the identity number is checked
+        ->and($profile->getHidden())->toContain('id_number');
 });
 
 test('the rental resource names the renter and leaves out what is missing', function () {
