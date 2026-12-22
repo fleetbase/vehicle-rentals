@@ -5,6 +5,7 @@ import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import closingFigures from '../../../utils/closing';
 import returnToList from '../../../utils/return-to-list';
+import formatCurrency from '@fleetbase/ember-ui/utils/format-currency';
 
 /**
  * The close panel: a last look at the charges, the decision about a held deposit, and what the
@@ -122,11 +123,8 @@ export default class RentalsIndexCloseController extends Controller {
         return this.rentalActions.transition.view(this.rental);
     }
 
+    /** Minor units as money, as format-currency writes it (whole units for a currency without decimals). */
     money(amount) {
-        try {
-            return new Intl.NumberFormat(this.intl.primaryLocale ?? 'en-us', { style: 'currency', currency: this.rental?.currency ?? 'USD' }).format((Number(amount) || 0) / 100);
-        } catch {
-            return String((Number(amount) || 0) / 100);
-        }
+        return formatCurrency(Number(amount) || 0, this.rental?.currency ?? 'USD');
     }
 }
