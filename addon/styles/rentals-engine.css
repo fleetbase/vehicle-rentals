@@ -729,6 +729,7 @@ body[data-theme='dark'] .rentals-calendar .ec {
 }
 
 /* The side panel for a chosen period or a block. */
+
 /* A sheet's identity row: a tile, the title and a muted line (as Fleet-Ops' schedule sheet). */
 .rentals-sheet-head {
     display: flex;
