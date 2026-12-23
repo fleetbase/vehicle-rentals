@@ -21,7 +21,7 @@ This is a Fleetbase extension: a Laravel package (`fleetbase/rentals-api`, in `s
 
 ## Requirements
 
-- Fleetbase console 0.9 and `fleetbase/core-api` 2.0 or above
+- Fleetbase console 0.10 and `fleetbase/core-api` 2.1 or above
 - Fleet-Ops 0.7.4 or above (`fleetbase/fleetops-api`, `@fleetbase/fleetops-engine`)
 - PHP 8.2 or above, Node.js 18 or above
 - Ledger is optional. With it a rental closes with an invoice; without it, with a statement of charges.
