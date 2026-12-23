@@ -16,7 +16,7 @@
     @emptyStateTitle={{t "rentals.renters.empty.title"}}
     @emptyStateDescription={{t "rentals.renters.empty.description"}}
 >
-    <:header>
+    <:afterTitle>
         <div class="rentals-segmented" role="tablist" aria-label={{t "rentals.renters.tabs.label"}} data-test-verified-tabs>
             {{#each this.tabs as |tab|}}
                 <button
@@ -31,6 +31,6 @@
                 </button>
             {{/each}}
         </div>
-    </:header>
+    </:afterTitle>
 </Layout::Resource::Tabular>
 {{outlet}}

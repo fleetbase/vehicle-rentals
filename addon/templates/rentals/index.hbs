@@ -16,7 +16,7 @@
     @emptyStateTitle={{if this.isFiltered (t "rentals.rentals.empty.filtered-title") (t "rentals.rentals.empty.title")}}
     @emptyStateDescription={{if this.isFiltered (t "rentals.rentals.empty.filtered-description") (t "rentals.rentals.empty.description")}}
 >
-    <:header>
+    <:afterTitle>
         <div class="rentals-segmented" role="tablist" aria-label={{t "rentals.rentals.tabs.label"}} data-test-status-tabs>
             {{#each this.statusTabs as |tab|}}
                 <button
@@ -39,6 +39,6 @@
                 </button>
             </span>
         {{/each}}
-    </:header>
+    </:afterTitle>
 </Layout::Resource::Tabular>
 {{outlet}}

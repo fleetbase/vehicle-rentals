@@ -15,13 +15,16 @@
                     <tr class="{{if row.line.waived 'is-waived'}}" data-test-charge={{row.line.type}} data-test-charge-uuid={{row.line.uuid}}>
                         <td>
                             <div class="rentals-charge-title">
-                                <span data-test-charge-description>{{row.line.description}}</span>
+                                <span class="rentals-cell-line">
+                                    <span data-test-charge-description>{{row.line.description}}</span>
+                                    <span class="rentals-muted">
+                                        ·
+                                        {{row.typeLabel}}
+                                        {{#if row.showQuantity}}· {{rentals-number row.line.quantity}} × {{format-currency row.line.unit_price this.currency}}{{/if}}
+                                    </span>
+                                </span>
                                 {{#if row.line.waived}}<span class="rentals-tag" data-test-charge-waived>{{t "rentals.charges.waived"}}</span>{{/if}}
                                 {{#if row.line.invoiced}}<span class="rentals-tag is-muted" data-test-charge-invoiced>{{t "rentals.charges.invoiced"}}</span>{{/if}}
-                            </div>
-                            <div class="rentals-muted">
-                                {{row.typeLabel}}
-                                {{#if row.showQuantity}}· {{rentals-number row.line.quantity}} × {{format-currency row.line.unit_price this.currency}}{{/if}}
                             </div>
                         </td>
                         <td class="rentals-price-amount rentals-muted">{{format-currency row.line.tax this.currency}}</td>
@@ -29,7 +32,14 @@
                         {{#if this.isOpen}}
                             <td class="rentals-charge-actions">
                                 {{#if row.canEdit}}
-                                    <Button @size="xs" @icon="pencil" @helpText={{t "rentals.charges.edit"}} @onClick={{fn this.startEdit row.line}} aria-label={{t "rentals.charges.edit"}} data-test-charge-edit />
+                                    <Button
+                                        @size="xs"
+                                        @icon="pencil"
+                                        @helpText={{t "rentals.charges.edit"}}
+                                        @onClick={{fn this.startEdit row.line}}
+                                        aria-label={{t "rentals.charges.edit"}}
+                                        data-test-charge-edit
+                                    />
                                 {{/if}}
                                 {{#if row.canWaive}}
                                     <Button
@@ -42,7 +52,15 @@
                                     />
                                 {{/if}}
                                 {{#if row.canRemove}}
-                                    <Button @size="xs" @type="danger" @icon="trash" @helpText={{t "rentals.charges.remove"}} @onClick={{fn this.remove row.line}} aria-label={{t "rentals.charges.remove"}} data-test-charge-remove />
+                                    <Button
+                                        @size="xs"
+                                        @type="danger"
+                                        @icon="trash"
+                                        @helpText={{t "rentals.charges.remove"}}
+                                        @onClick={{fn this.remove row.line}}
+                                        aria-label={{t "rentals.charges.remove"}}
+                                        data-test-charge-remove
+                                    />
                                 {{/if}}
                             </td>
                         {{/if}}
@@ -87,7 +105,15 @@
             <div class="rentals-subhead">{{t (if this.draft.isNew "rentals.charges.add" "rentals.charges.edit")}}</div>
             <div class="rentals-charge-fields">
                 <InputGroup @name={{t "rentals.charges.fields.type"}}>
-                    <Select @options={{this.types}} @optionLabel="label" @optionValue="value" @value={{this.draft.type}} @onSelect={{this.setType}} class="w-full" data-test-charge-field="type" />
+                    <Select
+                        @options={{this.types}}
+                        @optionLabel="label"
+                        @optionValue="value"
+                        @value={{this.draft.type}}
+                        @onSelect={{this.setType}}
+                        class="w-full"
+                        data-test-charge-field="type"
+                    />
                 </InputGroup>
                 <InputGroup @name={{t "rentals.charges.fields.description"}} class="rentals-charge-wide">
                     <input

@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { plainValue } from '../../utils/report-csv';
+import formatCurrency from '@fleetbase/ember-ui/utils/format-currency';
 
 const NUMERIC = ['number', 'days', 'percent', 'money', 'hours'];
 
@@ -44,15 +45,10 @@ export function formatCell(intl, value, column, row = {}, { plain = false } = {}
 }
 
 function formatMoney(minor, currency) {
-    const amount = Number(minor) / 100;
     if (!currency) {
-        return amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return (Number(minor) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
-    try {
-        return new Intl.NumberFormat(undefined, { style: 'currency', currency }).format(amount);
-    } catch {
-        return `${amount.toFixed(2)} ${currency}`;
-    }
+    return formatCurrency(Number(minor) || 0, currency);
 }
 
 /**
